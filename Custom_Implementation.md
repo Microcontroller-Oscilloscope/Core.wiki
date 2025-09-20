@@ -1,10 +1,10 @@
 # Custom Implementation
 
-The [Microcontroller Oscilloscope](/README.md) project supports custom implementations of methods used for core functionality. This can be done for microcontrollers that [aren't supported](/docs/MC_Support.md) or ones where a custom implementation is more desired.
+The [Microcontroller Oscilloscope](https://github.com/Microcontroller-Oscilloscope/Core) project supports custom implementations of methods used for core functionality. This can be done for microcontrollers that [aren't supported](/MC_Support.md) or ones where a custom implementation is more desired.
 
 Method Override Support:
 - NVM functionality
-	- [header file](/src/nvm/generic_nvm.h)
+	- [header file](https://github.com/Microcontroller-Oscilloscope/Core/blob/main/src/nvm/generic_nvm.h)
 	- [test file `void testNVM()`](https://github.com/Microcontroller-Oscilloscope/UnityTests/blob/main/src/nvm_tests/nvm_tests.h)
 
 ## Override Instructions
