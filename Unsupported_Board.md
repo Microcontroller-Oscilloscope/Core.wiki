@@ -11,7 +11,7 @@ This project allows for users to implement boards that are unofficially supporte
 - Create a project name
 ![](/Unsupported_Images/Name.png)
 - Select your chosen microcontroller from the boards list
-![](/Unsupported_Images/Board.png)
+![](Board.png)
 - Select the `Arduino` framework
 ![](/Unsupported_Images/Framework.png)
 - Click `Finish`
