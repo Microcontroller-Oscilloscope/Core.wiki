@@ -5,15 +5,15 @@ This project allows for users to implement boards that are unofficially supporte
 ## Unsupported Board Instructions
 
 - Open PlatformIO Home
-![](/PIO_Home.png)
+![](PIO_Home.png)
 - Create a new PlatformIO project
-![](/PIO_New.png)
+![](PIO_New.png)
 - Create a project name
-![](/PIO_Name.png)
+![](PIO_Name.png)
 - Select your chosen microcontroller from the boards list
-![](/PIO_Board.png)
+![](PIO_Board.png)
 - Select the `Arduino` framework
-![](/PIO_Framework.png)
+![](PIO_Framework.png)
 - Click `Finish`
 	- Optionally chose a location for the project
 - Configure `{Project Workspace}/platformio.ini` to be the same this [ini file](https://github.com/Microcontroller-Oscilloscope/Core/blob/main/docs/Unsupported_Examples/platformio.ini.txt), removing `.txt` from the filename
