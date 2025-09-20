@@ -18,8 +18,6 @@ This project allows for users to implement boards that are unofficially supporte
 	- Optionally chose a location for the project
 - Configure `{Project Workspace}/platformio.ini` to be the same this [ini file](/Unsupported_Examples/platformio.ini.txt), removing `.txt` from the filename
 	- The section `Configuration Flags` in `platformio.ini` will need to be changed based on your board selected. This requires going through the relevant NVM library for your selected board, likely `EEPROM.h`
-- Add the file `{Project Workspace}/src/board_consts.h`, using this [header file](/Unsupported_Examples/board_consts.h.txt), removing `.txt` from the filename and adjusting the parameters
-	- Configure the file to add relevant macros from [compile_flags.h](/src/compile_flags/compile_flags.h) for building the libraries
 - Add the file `{Project Workspace}/src/main.h`, using this [header file](/Unsupported_Examples/main.h.txt), removing `.txt` from the filename
 - Configure `{Project Workspace}/src/main.cpp`, using this [cpp file](/Unsupported_Examples/main.cpp.txt), removing `.txt` from the filename
 - Create any needed custom methods using [this](/Custom_Implementation.md) as a guide

@@ -12,14 +12,14 @@ Method Override Support:
 An example confiugration is shown [here](#example-configuration-for-custom-nvm).
 
 - Click the PlatformIO command `clean` in the project workspace to remove all existing build files
-- Configure `src/board_consts.h` in the project workspace for your selected microcontroller to enable the desired custom overrides
+- Add flags from [board_generic.h](https://github.com/Microcontroller-Oscilloscope/Core/blob/main/src/boards/board_generic.h) under the `Checks Custom Config Flags` section t the bottom
 - Implement the required methods from the header file specified above
 - Make sure code compiles
 - Configure `platformio.ini` to run in test mode [example here](#platformioini)
 - Run tests
-	- If error occurs where it can't find `unity.h`, ensure you run the PlatformIO command `Test` to install Unity library
+	- If error occurs where it can't find `unity.h`, ensure you run the PlatformIO command `Test` to install the Unity library
 	- While not strictly required for the new functionality to work, this confirms it works with the project and that edge cases are handled properly
-- Restore `platformio.ini` after tests are complete
+- Restore `platformio.ini`'s default environment
 
 ## Example Configuration for Custom NVM:
 This is an example configuration for creating a custom NVM method. These principles can be applied to other method overrides.
@@ -27,15 +27,13 @@ This is an example configuration for creating a custom NVM method. These princip
 Folder Layout:<br>
 - &#x1f4c1; {Project Workspace}
 	- &#x1f4c1; lib
-		- *&#x1f4c1; custom_nvm
-			- *&#x1f4c4; [custom_nvm.h](#custom_nvmh)
-			- *&#x1f4c4; [custom_nvm.cpp](#custom_nvmcpp)
-	- &#x1f4c1; src
-		- !&#x1f4c4; [board_consts.h](#board_constsh)
-	- !&#x1f4c4; [platformio.ini](#platformioini)
+		- !&#x1f4c1; custom_nvm
+			- !&#x1f4c4; [custom_nvm.h](#custom_nvmh)
+			- !&#x1f4c4; [custom_nvm.cpp](#custom_nvmcpp)
+	- *&#x1f4c4; [platformio.ini](#platformioini)
 
-*: New file/directory<br>
-!: Modified file
+!: New file/directory<br>
+*: Modified file/directory
 
 ### custom_nvm.h
 
@@ -59,8 +57,8 @@ Folder Layout:<br>
 
 #if !DEFAULT_NVM // ensures code isn't using default nvm
 
-// implementation of nvmInit(uint16_t setNVMSize) from generic_nvm.h
-enum NVMStartCode nvmInit(uint16_t setNVMSize) {
+// implementation of nvmInit(nvm_size_t setNVMSize) from generic_nvm.h
+enum NVMStartCode nvmInit(nvm_size_t setNVMSize) {
 	return NVM_FAILED;
 }
 
@@ -69,23 +67,24 @@ enum NVMStartCode nvmInit(uint16_t setNVMSize) {
 #endif
 ```
 
-### board_consts.h
-
-```c++
-// ... start of file
-
-// whether to use the default nvm methods over custom nvm methods
-#define DEFAULT_NVM false // set to false to not use default nvm methods
-
-// ... rest of file
-```
-
 ### platformio.ini
 
 ```ini
 [platformio]
 ;default_envs = {board} ; comment out existing 'default_envs'
 default_envs = test_env ; replace with 'test_env'
+
+[env]
+; ... env config
+
+build_flags =
+
+	; ... other build flags
+
+	; Add line below to disable the default NVM method used by board
+	-D DEFAULT_NVM=false ; Whether to use the default nvm methods over custom nvm methods
+
+	; ... other build flags
 
 ; ... rest of file
 ```
